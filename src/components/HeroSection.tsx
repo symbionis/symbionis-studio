@@ -1,18 +1,17 @@
 import { ChevronDown } from "lucide-react";
+import heroImage from "@/assets/lakeside-walk.jpeg";
 
 const HeroSection = () => {
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background gradient placeholder */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(135deg, hsl(201 22% 45%) 0%, hsl(100 12% 55%) 50%, hsl(201 22% 50%) 100%)",
-        }}
+      {/* Background image */}
+      <img
+        src={heroImage}
+        alt="Panorama du bord du lac de Genève"
+        className="absolute inset-0 w-full h-full object-cover object-center"
       />
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/35" />
+      <div className="absolute inset-0 bg-black/40" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-6">

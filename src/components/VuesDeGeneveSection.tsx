@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import lakesideImage from "@/assets/lakeside-walk.jpeg";
+import countrysideImage from "@/assets/countryside-path.jpeg";
 
 const panels = [
-  { title: "La Promenade du Lac", gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(201 22% 75%) 100%)", upcoming: false },
-  { title: "Les Chemins de Campagne", gradient: "linear-gradient(135deg, hsl(100 12% 55%) 0%, hsl(100 12% 75%) 100%)", upcoming: false },
+  { title: "La Promenade du Lac", image: lakesideImage, upcoming: false },
+  { title: "Les Chemins de Campagne", image: countrysideImage, upcoming: false },
   { title: "Le Jardin Anglais", gradient: "linear-gradient(135deg, hsl(100 12% 67%) 0%, hsl(43 50% 56%) 100%)", upcoming: true },
   { title: "La Vieille Ville", gradient: "linear-gradient(135deg, hsl(37 25% 74%) 0%, hsl(37 25% 60%) 100%)", upcoming: true },
   { title: "Les Vignobles de Lavaux", gradient: "linear-gradient(135deg, hsl(100 20% 45%) 0%, hsl(37 25% 74%) 100%)", upcoming: true },
@@ -69,10 +71,18 @@ const VuesDeGeneveSection = () => {
                 className="flex-shrink-0 w-[85vw] md:w-[560px] snap-center"
               >
                 <div className="relative rounded-lg overflow-hidden shadow-sm">
-                  <div
-                    className="h-64 md:h-80 w-full"
-                    style={{ background: panel.gradient }}
-                  />
+                  {panel.image ? (
+                    <img
+                      src={panel.image}
+                      alt={panel.title}
+                      className="w-full aspect-[2/1] object-cover"
+                    />
+                  ) : (
+                    <div
+                      className="w-full aspect-[2/1]"
+                      style={{ background: panel.gradient }}
+                    />
+                  )}
                   {panel.upcoming && (
                     <div className="absolute inset-0 bg-white/30 flex items-center justify-center">
                       <span className="font-body italic text-sm text-foreground/70 bg-card/80 backdrop-blur-sm px-4 py-1.5 rounded-full">
