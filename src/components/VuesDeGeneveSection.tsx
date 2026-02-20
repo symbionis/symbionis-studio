@@ -63,7 +63,7 @@ const VuesDeGeneveSection = () => {
           <div
             ref={scrollRef}
             className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-6 md:px-14 pb-4"
-            style={{ scrollbarWidth: "none" }}
+            style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" } as React.CSSProperties}
           >
             {panels.map((panel, i) => (
               <div
