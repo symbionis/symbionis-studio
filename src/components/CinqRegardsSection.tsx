@@ -1,4 +1,9 @@
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import heritageImg from "@/assets/cinq-heritage.jpg";
+import impressionnismeImg from "@/assets/cinq-impressionnisme.jpg";
+import artdecoImg from "@/assets/cinq-artdeco.jpg";
+import minimalisteImg from "@/assets/cinq-minimaliste.jpg";
+import botaniqueImg from "@/assets/cinq-botanique.jpg";
 
 const styles = [
   {
@@ -6,7 +11,7 @@ const styles = [
     subtitle: "Dans la tradition de Zuber et des grandes manufactures",
     description:
       "Les couleurs posées à plat, le trait fin, la patience du geste. Ici, chaque scène retrouve la grâce des panoramiques du XIXe siècle — ces décors qui transformaient les salons en voyages immobiles.",
-    gradient: "linear-gradient(135deg, hsl(37 33% 93%) 0%, hsl(100 12% 80%) 100%)",
+    image: heritageImg,
   },
   {
     title: "Impressionnisme",
