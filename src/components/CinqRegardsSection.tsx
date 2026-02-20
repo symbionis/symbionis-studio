@@ -47,7 +47,7 @@ const CinqRegardsSection = () => {
   const ref = useScrollFadeIn();
 
   return (
-    <section id="cinq-regards" className="bg-warm-white py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
+    <section id="cinq-regards" className="bg-parchment py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
       <div ref={ref} className="section-fade-in max-w-6xl mx-auto px-6 md:px-10">
         <h2 className="font-heading text-3xl md:text-5xl text-center tracking-[0.1em] text-foreground mb-4" style={{ fontWeight: 300 }}>
           Les Cinq Regards
