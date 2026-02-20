@@ -103,7 +103,7 @@ const PanoramicViewer = ({
             className="text-parchment/70 hover:text-parchment transition-colors duration-300"
             aria-label="Fermer"
           >
-            <X size={22} strokeWidth={1.5} />
+            <X size={22} strokeWidth={2.5} />
           </button>
         </div>
       </div>
