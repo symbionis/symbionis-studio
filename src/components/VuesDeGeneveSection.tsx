@@ -180,7 +180,7 @@ const VuesDeGeneveSection = () => {
 
   return (
     <>
-      <section id="vues-de-geneve" className="bg-parchment py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
+      <section id="vues-de-geneve" className="bg-warm-white py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
         <div ref={sectionRef} className="section-fade-in">
           <div className="max-w-4xl mx-auto px-6 md:px-10 text-center mb-14">
             <h2 className="font-heading text-3xl md:text-5xl tracking-[0.1em] text-foreground mb-4" style={{ fontWeight: 300 }}>
