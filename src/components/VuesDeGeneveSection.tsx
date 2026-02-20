@@ -1,0 +1,96 @@
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+
+const panels = [
+  { title: "La Promenade du Lac", gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(201 22% 75%) 100%)", upcoming: false },
+  { title: "Les Chemins de Campagne", gradient: "linear-gradient(135deg, hsl(100 12% 55%) 0%, hsl(100 12% 75%) 100%)", upcoming: false },
+  { title: "Le Jardin Anglais", gradient: "linear-gradient(135deg, hsl(100 12% 67%) 0%, hsl(43 50% 56%) 100%)", upcoming: true },
+  { title: "La Vieille Ville", gradient: "linear-gradient(135deg, hsl(37 25% 74%) 0%, hsl(37 25% 60%) 100%)", upcoming: true },
+  { title: "Les Vignobles de Lavaux", gradient: "linear-gradient(135deg, hsl(100 20% 45%) 0%, hsl(37 25% 74%) 100%)", upcoming: true },
+  { title: "Le Mont Salève", gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(215 14% 34%) 100%)", upcoming: true },
+];
+
+const VuesDeGeneveSection = () => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useScrollFadeIn();
+
+  const scroll = (dir: "left" | "right") => {
+    if (!scrollRef.current) return;
+    const amount = dir === "left" ? -400 : 400;
+    scrollRef.current.scrollBy({ left: amount, behavior: "smooth" });
+  };
+
+  return (
+    <section id="vues-de-geneve" className="bg-parchment py-24 md:py-36">
+      <div ref={sectionRef} className="section-fade-in">
+        <div className="max-w-4xl mx-auto px-6 md:px-10 text-center mb-14">
+          <h2 className="font-heading text-3xl md:text-5xl tracking-[0.1em] text-foreground mb-4">
+            Vues de Genève
+          </h2>
+          <p className="font-body font-light italic text-base md:text-lg text-foreground/80 leading-relaxed mb-6">
+            Notre première collection est un portrait panoramique de Genève — ses rives,
+            ses campagnes, ses promeneurs, ses lumières. Six scènes inspirées de l'esprit
+            Belle Époque, où chaque détail raconte la douceur de vivre au bord du lac.
+          </p>
+          <p className="font-body font-light text-sm text-foreground/60 leading-relaxed">
+            Ces vues ne sont pas des reproductions. Elles sont des points de départ. Dans
+            une commission, les couleurs évoluent, les détails s'adaptent, le panorama
+            devient le vôtre.
+          </p>
+        </div>
+
+        {/* Scroll controls */}
+        <div className="relative max-w-7xl mx-auto">
+          <button
+            onClick={() => scroll("left")}
+            className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 items-center justify-center rounded-full bg-card/80 backdrop-blur-sm shadow-sm text-foreground hover:text-gold transition-colors duration-300"
+            aria-label="Précédent"
+          >
+            <ChevronLeft size={20} strokeWidth={1.5} />
+          </button>
+          <button
+            onClick={() => scroll("right")}
+            className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 items-center justify-center rounded-full bg-card/80 backdrop-blur-sm shadow-sm text-foreground hover:text-gold transition-colors duration-300"
+            aria-label="Suivant"
+          >
+            <ChevronRight size={20} strokeWidth={1.5} />
+          </button>
+
+          {/* Scrollable gallery */}
+          <div
+            ref={scrollRef}
+            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-6 md:px-14 pb-4"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {panels.map((panel, i) => (
+              <div
+                key={i}
+                className="flex-shrink-0 w-[85vw] md:w-[560px] snap-center"
+              >
+                <div className="relative rounded-lg overflow-hidden shadow-sm">
+                  <div
+                    className="h-64 md:h-80 w-full"
+                    style={{ background: panel.gradient }}
+                  />
+                  {panel.upcoming && (
+                    <div className="absolute inset-0 bg-white/30 flex items-center justify-center">
+                      <span className="font-body italic text-sm text-foreground/70 bg-card/80 backdrop-blur-sm px-4 py-1.5 rounded-full">
+                        À venir
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <p className="font-heading text-lg md:text-xl tracking-wide text-foreground mt-4 text-center">
+                  {panel.title}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default VuesDeGeneveSection;
