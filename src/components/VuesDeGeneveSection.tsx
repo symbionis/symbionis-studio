@@ -5,12 +5,12 @@ import lakesideImage from "@/assets/lakeside-walk.jpeg";
 import countrysideImage from "@/assets/countryside-path.jpeg";
 
 const panels = [
-  { title: "La Promenade du Lac", image: lakesideImage, upcoming: false },
   { title: "Les Chemins de Campagne", image: countrysideImage, upcoming: false },
-  { title: "Le Jardin Anglais", gradient: "linear-gradient(135deg, hsl(100 12% 67%) 0%, hsl(43 50% 56%) 100%)", upcoming: true },
-  { title: "La Vieille Ville", gradient: "linear-gradient(135deg, hsl(37 25% 74%) 0%, hsl(37 25% 60%) 100%)", upcoming: true },
-  { title: "Les Vignobles de Lavaux", gradient: "linear-gradient(135deg, hsl(100 20% 45%) 0%, hsl(37 25% 74%) 100%)", upcoming: true },
-  { title: "Le Mont Salève", gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(215 14% 34%) 100%)", upcoming: true },
+  { title: "La Promenade du Lac", image: lakesideImage, upcoming: false },
+  { title: "Le Jardin Anglais et l'Horloge Fleurie", gradient: "linear-gradient(135deg, hsl(100 12% 67%) 0%, hsl(43 50% 56%) 100%)", upcoming: true },
+  { title: "La Promenade du Jet d'Eau et les Ponts", gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(201 22% 75%) 100%)", upcoming: true },
+  { title: "Terrasse de la Vieille Ville et Marché", gradient: "linear-gradient(135deg, hsl(37 25% 74%) 0%, hsl(37 25% 60%) 100%)", upcoming: true },
+  { title: "Moment Musical au Parc La Grange", gradient: "linear-gradient(135deg, hsl(100 20% 45%) 0%, hsl(37 25% 74%) 100%)", upcoming: true },
 ];
 
 const VuesDeGeneveSection = () => {
