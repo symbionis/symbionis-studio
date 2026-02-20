@@ -95,20 +95,23 @@ const PanoramicViewer = ({
         </div>
       </div>
 
-      {/* Main image area — full height, scrollable horizontally for wide images */}
-      <div className="flex-1 flex items-stretch overflow-hidden">
+      {/* Main image area — full height, scrollable horizontally */}
+      <div
+        className="flex-1 overflow-x-auto overflow-y-hidden cursor-grab active:cursor-grabbing"
+        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" } as React.CSSProperties}
+      >
         {panel.image ? (
           <img
             src={panel.image}
             alt={panel.title}
-            className="h-full w-auto max-w-none object-cover object-left"
-            style={{ minWidth: "100%" }}
+            className="h-full w-auto max-w-none block"
+            style={{ userSelect: "none", WebkitUserDrag: "none" } as React.CSSProperties}
             draggable={false}
           />
         ) : (
           <div
-            className="flex-1 flex items-center justify-center"
-            style={{ background: panel.gradient }}
+            className="h-full w-full flex items-center justify-center"
+            style={{ background: panel.gradient, minWidth: "100vw" }}
           >
             {panel.upcoming && (
               <span className="font-body italic text-foreground/70 bg-card/80 backdrop-blur-sm px-6 py-2 rounded-full text-sm">
