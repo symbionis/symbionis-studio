@@ -77,18 +77,19 @@ interface StyleCardProps {
   title: string;
   subtitle: string;
   description: string;
-  gradient: string;
+  image: string;
   delay: number;
 }
 
-const StyleCard = ({ title, subtitle, description, gradient, delay }: StyleCardProps) => (
+const StyleCard = ({ title, subtitle, description, image, delay }: StyleCardProps) => (
   <div
     className="bg-card rounded-lg shadow-sm hover:shadow-md border border-transparent hover:border-gold/40 transition-all duration-300 overflow-hidden group"
     style={{ animationDelay: `${delay}ms` }}
   >
-    <div
-      className="h-48 w-full transition-transform duration-500 group-hover:scale-105"
-      style={{ background: gradient }}
+    <img
+      src={image}
+      alt={title}
+      className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
     />
     <div className="p-6">
       <h3 className="font-heading text-xl md:text-2xl tracking-wide text-foreground mb-1">
