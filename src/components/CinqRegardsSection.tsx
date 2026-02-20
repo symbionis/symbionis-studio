@@ -47,9 +47,9 @@ const CinqRegardsSection = () => {
   const ref = useScrollFadeIn();
 
   return (
-    <section id="cinq-regards" className="bg-warm-white py-24 md:py-36">
+    <section id="cinq-regards" className="bg-warm-white py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
       <div ref={ref} className="section-fade-in max-w-6xl mx-auto px-6 md:px-10">
-        <h2 className="font-heading text-3xl md:text-5xl text-center tracking-[0.1em] text-foreground mb-4">
+        <h2 className="font-heading text-3xl md:text-5xl text-center tracking-[0.1em] text-foreground mb-4" style={{ fontWeight: 300 }}>
           Les Cinq Regards
         </h2>
         <p className="font-body font-light italic text-center text-base md:text-lg text-foreground/80 max-w-3xl mx-auto mb-16 leading-relaxed">
@@ -92,11 +92,11 @@ const StyleCard = ({ title, subtitle, description, image, delay }: StyleCardProp
       className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
     />
     <div className="p-6">
-      <h3 className="font-heading text-xl md:text-2xl tracking-wide text-foreground mb-1">
+      <h3 className="font-heading text-xl md:text-2xl tracking-wide text-foreground mb-1" style={{ fontWeight: 300 }}>
         {title}
       </h3>
       <p className="font-body italic text-sm text-lake-blue mb-3">{subtitle}</p>
-      <p className="font-body font-light text-sm leading-relaxed text-foreground/80">
+      <p className="font-body font-light text-sm leading-relaxed text-foreground/60">
         {description}
       </p>
     </div>

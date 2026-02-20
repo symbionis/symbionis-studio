@@ -4,13 +4,13 @@ const SurMesureSection = () => {
   const ref = useScrollFadeIn();
 
   return (
-    <section id="sur-mesure" className="bg-warm-white py-24 md:py-36">
+    <section id="sur-mesure" className="bg-warm-white py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
       <div ref={ref} className="section-fade-in max-w-3xl mx-auto px-6 md:px-10 text-center">
-        <h2 className="font-heading text-3xl md:text-5xl tracking-[0.1em] text-foreground mb-12">
+        <h2 className="font-heading text-3xl md:text-5xl tracking-[0.1em] text-foreground mb-12" style={{ fontWeight: 300 }}>
           Sur Mesure
         </h2>
 
-        <p className="font-body italic text-xl md:text-2xl leading-relaxed text-lake-blue mb-10">
+        <p className="font-heading italic leading-relaxed text-lake-blue mb-10" style={{ fontSize: "1.5rem", fontWeight: 300 }}>
           Chaque commission commence par une rencontre.
         </p>
 

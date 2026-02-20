@@ -4,9 +4,9 @@ const AtelierSection = () => {
   const ref = useScrollFadeIn();
 
   return (
-    <section id="atelier" className="bg-parchment py-24 md:py-36">
+    <section id="atelier" className="bg-parchment py-24 md:py-32 border-b border-gold/30">
       <div ref={ref} className="section-fade-in max-w-3xl mx-auto px-6 md:px-10">
-        <p className="font-body italic text-xl md:text-2xl leading-relaxed text-lake-blue mb-12">
+        <p className="font-heading italic leading-relaxed text-lake-blue mb-12" style={{ fontSize: "1.5rem" }}>
           « Il y a des murs qui attendent. Qui attendent qu'on leur donne une voix,
           une lumière, une histoire qui n'appartient qu'à eux. »
         </p>
