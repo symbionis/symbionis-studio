@@ -92,11 +92,11 @@ const StyleCard = ({ title, subtitle, description, image, delay }: StyleCardProp
       className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
     />
     <div className="p-6">
-      <h3 className="font-heading text-xl md:text-2xl tracking-wide text-foreground mb-1">
+      <h3 className="font-heading text-xl md:text-2xl tracking-wide text-foreground mb-1" style={{ fontWeight: 300 }}>
         {title}
       </h3>
       <p className="font-body italic text-sm text-lake-blue mb-3">{subtitle}</p>
-      <p className="font-body font-light text-sm leading-relaxed text-foreground/80">
+      <p className="font-body font-light text-sm leading-relaxed text-foreground/60">
         {description}
       </p>
     </div>

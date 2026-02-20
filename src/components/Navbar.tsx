@@ -21,14 +21,14 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${
         scrolled ? "bg-parchment/95 backdrop-blur-sm shadow-sm" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
         <a
           href="#"
-          className={`font-heading text-lg tracking-[0.25em] uppercase transition-colors duration-300 ${
+          className={`font-heading text-xl tracking-[0.25em] uppercase transition-colors duration-300 ${
             scrolled ? "text-foreground" : "text-parchment"
           }`}
         >
