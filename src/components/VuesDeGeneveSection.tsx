@@ -224,8 +224,8 @@ const VuesDeGeneveSection = () => {
               {panels.map((panel, i) => (
                 <div key={i} className="flex-shrink-0 w-[85vw] md:w-[560px] snap-center">
                   <div
-                    className={`relative rounded-lg overflow-hidden shadow-sm group cursor-pointer`}
-                    onClick={() => setOpenIndex(i)}
+                    className={`relative rounded-lg overflow-hidden shadow-sm group ${panel.upcoming ? "cursor-default" : "cursor-pointer"}`}
+                    onClick={() => !panel.upcoming && setOpenIndex(i)}
                   >
                     {panel.image ? (
                       <img
