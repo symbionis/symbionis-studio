@@ -18,14 +18,14 @@ const styles = [
     subtitle: "Lumière, atmosphère, émotion",
     description:
       "La lumière qui tremble sur le lac. Les couleurs qui se fondent comme un souvenir. Ce regard emprunte aux impressionnistes leur don le plus précieux : rendre visible ce que l'on ressent.",
-    gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(260 20% 80%) 100%)",
+    image: impressionnismeImg,
   },
   {
     title: "Art Déco",
     subtitle: "L'élégance géométrique des années folles",
     description:
       "La ligne nette, le contraste affirmé, la géométrie qui structure le rêve. Un regard qui capture l'énergie et le glamour de l'entre-deux-guerres — l'affiche de voyage devenue décor monumental.",
-    gradient: "linear-gradient(135deg, hsl(215 14% 34%) 0%, hsl(43 50% 56%) 100%)",
+    image: artdecoImg,
   },
   {
     title: "Contemporain Minimaliste",
