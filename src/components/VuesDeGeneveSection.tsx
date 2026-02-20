@@ -268,10 +268,7 @@ const VuesDeGeneveSection = () => {
         <PanoramicViewer
           panel={panels[openIndex]}
           index={openIndex}
-          total={panels.length}
           onClose={handleClose}
-          onPrev={handlePrev}
-          onNext={handleNext}
         />
       )}
     </>
