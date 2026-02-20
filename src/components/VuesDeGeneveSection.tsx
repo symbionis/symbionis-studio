@@ -36,22 +36,27 @@ const PanoramicViewer = ({
   onPrev: () => void;
   onNext: () => void;
 }) => {
-  // Touch swipe support
-  const touchStartX = useRef<number | null>(null);
+  const imageContainerRef = useRef<HTMLDivElement>(null);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+  // Mouse drag-to-scroll
+  const isDragging = useRef(false);
+  const dragStartX = useRef(0);
+  const scrollStartX = useRef(0);
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    isDragging.current = true;
+    dragStartX.current = e.clientX;
+    scrollStartX.current = imageContainerRef.current?.scrollLeft ?? 0;
+    e.preventDefault();
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const delta = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(delta) > 50) {
-      if (delta < 0) onNext();
-      else onPrev();
-    }
-    touchStartX.current = null;
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging.current || !imageContainerRef.current) return;
+    const dx = e.clientX - dragStartX.current;
+    imageContainerRef.current.scrollLeft = scrollStartX.current - dx;
   };
+
+  const onMouseUp = () => { isDragging.current = false; };
 
   // Keyboard navigation
   useEffect(() => {
@@ -70,14 +75,22 @@ const PanoramicViewer = ({
     return () => { document.body.style.overflow = ""; };
   }, []);
 
+  // Reset scroll on panel change
+  useEffect(() => {
+    if (imageContainerRef.current) {
+      imageContainerRef.current.scrollLeft = 0;
+    }
+  }, [index]);
+
   return (
     <div
-      className="fixed inset-0 z-[200] bg-black flex flex-col"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      className="fixed inset-0 z-[200] bg-black flex flex-col select-none"
+      onMouseMove={onMouseMove}
+      onMouseUp={onMouseUp}
+      onMouseLeave={onMouseUp}
     >
       {/* Top bar */}
-      <div className="flex items-center justify-between px-6 py-4 z-10 absolute top-0 left-0 right-0">
+      <div className="flex items-center justify-between px-6 py-4 z-10 absolute top-0 left-0 right-0 bg-gradient-to-b from-black/60 to-transparent">
         <p className="font-heading text-parchment/90 tracking-[0.15em] text-base md:text-lg" style={{ fontWeight: 300 }}>
           {panel.title}
         </p>
@@ -95,22 +108,27 @@ const PanoramicViewer = ({
         </div>
       </div>
 
-      {/* Main image area — full height, scrollable horizontally */}
+      {/* Main image area — horizontally scrollable, draggable on desktop, native touch scroll on mobile */}
       <div
-        className="flex-1 overflow-x-auto overflow-y-hidden cursor-grab active:cursor-grabbing"
-        style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" } as React.CSSProperties}
+        ref={imageContainerRef}
+        className="flex-1 overflow-x-scroll overflow-y-hidden"
+        style={{
+          scrollbarWidth: "none",
+          WebkitOverflowScrolling: "touch",
+          cursor: isDragging.current ? "grabbing" : "grab",
+        } as React.CSSProperties}
+        onMouseDown={onMouseDown}
       >
         {panel.image ? (
           <img
             src={panel.image}
             alt={panel.title}
             className="h-full w-auto max-w-none block"
-            style={{ userSelect: "none", WebkitUserDrag: "none" } as React.CSSProperties}
             draggable={false}
           />
         ) : (
           <div
-            className="h-full w-full flex items-center justify-center"
+            className="h-full flex items-center justify-center"
             style={{ background: panel.gradient, minWidth: "100vw" }}
           >
             {panel.upcoming && (
@@ -122,11 +140,14 @@ const PanoramicViewer = ({
         )}
       </div>
 
-      {/* Navigation arrows */}
+      {/* Bottom gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+
+      {/* Navigation arrows — panel change */}
       {index > 0 && (
         <button
           onClick={onPrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-parchment hover:bg-black/60 transition-all duration-300"
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-parchment hover:bg-black/70 transition-all duration-300"
           aria-label="Panneau précédent"
         >
           <ChevronLeft size={22} strokeWidth={1.5} />
@@ -135,15 +156,29 @@ const PanoramicViewer = ({
       {index < total - 1 && (
         <button
           onClick={onNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-parchment hover:bg-black/60 transition-all duration-300"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-parchment hover:bg-black/70 transition-all duration-300"
           aria-label="Panneau suivant"
         >
           <ChevronRight size={22} strokeWidth={1.5} />
         </button>
       )}
 
+      {/* Scroll hint */}
+      {panel.image && (
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none">
+          <span className="font-body text-xs tracking-[0.2em] uppercase text-parchment/50">
+            Faites défiler
+          </span>
+          <div className="flex gap-1 items-center text-parchment/40">
+            <ChevronLeft size={14} strokeWidth={1} />
+            <div className="w-8 h-px bg-parchment/40" />
+            <ChevronRight size={14} strokeWidth={1} />
+          </div>
+        </div>
+      )}
+
       {/* Dots indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
         {panels.map((_, i) => (
           <div
             key={i}
@@ -218,12 +253,9 @@ const VuesDeGeneveSection = () => {
               style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" } as React.CSSProperties}
             >
               {panels.map((panel, i) => (
-                <div
-                  key={i}
-                  className="flex-shrink-0 w-[85vw] md:w-[560px] snap-center"
-                >
+                <div key={i} className="flex-shrink-0 w-[85vw] md:w-[560px] snap-center">
                   <div
-                    className={`relative rounded-lg overflow-hidden shadow-sm group ${!panel.upcoming ? "cursor-pointer" : ""}`}
+                    className={`relative rounded-lg overflow-hidden shadow-sm group cursor-pointer`}
                     onClick={() => setOpenIndex(i)}
                   >
                     {panel.image ? (
@@ -246,14 +278,11 @@ const VuesDeGeneveSection = () => {
                         </span>
                       </div>
                     )}
-                    {/* Click hint on available panels */}
-                    {!panel.upcoming && (
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                        <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body text-xs tracking-[0.2em] uppercase text-parchment bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full">
-                          Agrandir
-                        </span>
-                      </div>
-                    )}
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body text-xs tracking-[0.2em] uppercase text-parchment bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full">
+                        Agrandir
+                      </span>
+                    </div>
                   </div>
                   <p className="font-heading text-lg md:text-xl tracking-wide text-foreground mt-4 text-center" style={{ fontWeight: 300 }}>
                     {panel.title}
