@@ -224,8 +224,8 @@ const VuesDeGeneveSection = () => {
               {panels.map((panel, i) => (
                 <div key={i} className="flex-shrink-0 w-[85vw] md:w-[560px] snap-center">
                   <div
-                    className={`relative rounded-lg overflow-hidden shadow-sm group cursor-pointer`}
-                    onClick={() => setOpenIndex(i)}
+                    className={`relative rounded-lg overflow-hidden shadow-sm group ${panel.upcoming ? "cursor-default" : "cursor-pointer"}`}
+                    onClick={() => !panel.upcoming && setOpenIndex(i)}
                   >
                     {panel.image ? (
                       <img
@@ -247,11 +247,13 @@ const VuesDeGeneveSection = () => {
                         </span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body text-xs tracking-[0.2em] uppercase text-parchment bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full">
-                        Agrandir
-                      </span>
-                    </div>
+                    {!panel.upcoming && (
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body text-xs tracking-[0.2em] uppercase text-parchment bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full">
+                          Agrandir
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <p className="font-heading text-lg md:text-xl tracking-wide text-foreground mt-4 text-center" style={{ fontWeight: 300 }}>
                     {panel.title}
