@@ -24,17 +24,11 @@ const panels: Panel[] = [
 const PanoramicViewer = ({
   panel,
   index,
-  total,
   onClose,
-  onPrev,
-  onNext,
 }: {
   panel: Panel;
   index: number;
-  total: number;
   onClose: () => void;
-  onPrev: () => void;
-  onNext: () => void;
 }) => {
   const imageContainerRef = useRef<HTMLDivElement>(null);
 
@@ -62,12 +56,10 @@ const PanoramicViewer = ({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") onNext();
-      if (e.key === "ArrowLeft") onPrev();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, onNext, onPrev]);
+  }, [onClose]);
 
   // Lock body scroll
   useEffect(() => {
@@ -94,18 +86,13 @@ const PanoramicViewer = ({
         <p className="font-heading text-parchment/90 tracking-[0.15em] text-base md:text-lg" style={{ fontWeight: 300 }}>
           {panel.title}
         </p>
-        <div className="flex items-center gap-4">
-          <span className="font-body text-xs text-parchment/50 tracking-widest">
-            {index + 1} / {total}
-          </span>
-          <button
-            onClick={onClose}
-            className="text-parchment/70 hover:text-parchment transition-colors duration-300"
-            aria-label="Fermer"
-          >
-            <X size={22} strokeWidth={2.5} />
-          </button>
-        </div>
+        <button
+          onClick={onClose}
+          className="text-parchment/70 hover:text-parchment transition-colors duration-300"
+          aria-label="Fermer"
+        >
+          <X size={22} strokeWidth={2.5} />
+        </button>
       </div>
 
       {/* Main image area — horizontally scrollable, draggable on desktop, native touch scroll on mobile */}
@@ -143,25 +130,7 @@ const PanoramicViewer = ({
       {/* Bottom gradient */}
       <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
 
-      {/* Navigation arrows — panel change */}
-      {index > 0 && (
-        <button
-          onClick={onPrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-parchment hover:bg-black/70 transition-all duration-300"
-          aria-label="Panneau précédent"
-        >
-          <ChevronLeft size={22} strokeWidth={1.5} />
-        </button>
-      )}
-      {index < total - 1 && (
-        <button
-          onClick={onNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-sm text-parchment hover:bg-black/70 transition-all duration-300"
-          aria-label="Panneau suivant"
-        >
-          <ChevronRight size={22} strokeWidth={1.5} />
-        </button>
-      )}
+
 
       {/* Scroll hint */}
       {panel.image && (
@@ -299,10 +268,7 @@ const VuesDeGeneveSection = () => {
         <PanoramicViewer
           panel={panels[openIndex]}
           index={openIndex}
-          total={panels.length}
           onClose={handleClose}
-          onPrev={handlePrev}
-          onNext={handleNext}
         />
       )}
     </>
