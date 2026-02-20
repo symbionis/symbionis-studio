@@ -1,4 +1,9 @@
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import heritageImg from "@/assets/cinq-heritage.jpg";
+import impressionnismeImg from "@/assets/cinq-impressionnisme.jpg";
+import artdecoImg from "@/assets/cinq-artdeco.jpg";
+import minimalisteImg from "@/assets/cinq-minimaliste.jpg";
+import botaniqueImg from "@/assets/cinq-botanique.jpg";
 
 const styles = [
   {
@@ -6,35 +11,35 @@ const styles = [
     subtitle: "Dans la tradition de Zuber et des grandes manufactures",
     description:
       "Les couleurs posées à plat, le trait fin, la patience du geste. Ici, chaque scène retrouve la grâce des panoramiques du XIXe siècle — ces décors qui transformaient les salons en voyages immobiles.",
-    gradient: "linear-gradient(135deg, hsl(37 33% 93%) 0%, hsl(100 12% 80%) 100%)",
+    image: heritageImg,
   },
   {
     title: "Impressionnisme",
     subtitle: "Lumière, atmosphère, émotion",
     description:
       "La lumière qui tremble sur le lac. Les couleurs qui se fondent comme un souvenir. Ce regard emprunte aux impressionnistes leur don le plus précieux : rendre visible ce que l'on ressent.",
-    gradient: "linear-gradient(135deg, hsl(201 22% 59%) 0%, hsl(260 20% 80%) 100%)",
+    image: impressionnismeImg,
   },
   {
     title: "Art Déco",
     subtitle: "L'élégance géométrique des années folles",
     description:
       "La ligne nette, le contraste affirmé, la géométrie qui structure le rêve. Un regard qui capture l'énergie et le glamour de l'entre-deux-guerres — l'affiche de voyage devenue décor monumental.",
-    gradient: "linear-gradient(135deg, hsl(215 14% 34%) 0%, hsl(43 50% 56%) 100%)",
+    image: artdecoImg,
   },
   {
     title: "Contemporain Minimaliste",
     subtitle: "La modernité du silence",
     description:
       "Peu de couleurs. Peu de lignes. Beaucoup de souffle. Ce regard contemporain révèle l'architecture par la retenue — chaque élément compte parce que rien n'est superflu.",
-    gradient: "linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 90%) 100%)",
+    image: minimalisteImg,
   },
   {
     title: "Botanique Romantique",
     subtitle: "Le jardin comme paradis retrouvé",
     description:
       "La nature luxuriante, le feuillage généreux, le jardin comme paradis retrouvé. Un regard qui invite la végétation à franchir le seuil — et à transformer l'intérieur en paysage vivant.",
-    gradient: "linear-gradient(135deg, hsl(100 12% 67%) 0%, hsl(140 20% 35%) 100%)",
+    image: botaniqueImg,
   },
 ];
 
@@ -72,18 +77,19 @@ interface StyleCardProps {
   title: string;
   subtitle: string;
   description: string;
-  gradient: string;
+  image: string;
   delay: number;
 }
 
-const StyleCard = ({ title, subtitle, description, gradient, delay }: StyleCardProps) => (
+const StyleCard = ({ title, subtitle, description, image, delay }: StyleCardProps) => (
   <div
     className="bg-card rounded-lg shadow-sm hover:shadow-md border border-transparent hover:border-gold/40 transition-all duration-300 overflow-hidden group"
     style={{ animationDelay: `${delay}ms` }}
   >
-    <div
-      className="h-48 w-full transition-transform duration-500 group-hover:scale-105"
-      style={{ background: gradient }}
+    <img
+      src={image}
+      alt={title}
+      className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
     />
     <div className="p-6">
       <h3 className="font-heading text-xl md:text-2xl tracking-wide text-foreground mb-1">
