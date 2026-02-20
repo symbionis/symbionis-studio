@@ -24,17 +24,11 @@ const panels: Panel[] = [
 const PanoramicViewer = ({
   panel,
   index,
-  total,
   onClose,
-  onPrev,
-  onNext,
 }: {
   panel: Panel;
   index: number;
-  total: number;
   onClose: () => void;
-  onPrev: () => void;
-  onNext: () => void;
 }) => {
   const imageContainerRef = useRef<HTMLDivElement>(null);
 
