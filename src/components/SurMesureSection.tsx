@@ -26,7 +26,7 @@ const SurMesureSection = () => {
         </p>
 
         <a href="#contact" className="btn-elegant">
-          Entrer en conversation
+          Engager la conversation
         </a>
       </div>
     </section>

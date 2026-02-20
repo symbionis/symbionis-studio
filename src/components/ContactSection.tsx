@@ -16,7 +16,7 @@ const ContactSection = () => {
     <section id="contact" className="bg-parchment py-24 md:py-36">
       <div ref={ref} className="section-fade-in max-w-lg mx-auto px-6 md:px-10">
         <h2 className="font-heading text-3xl md:text-5xl tracking-[0.1em] text-foreground text-center mb-4">
-          Entrer en conversation
+          Engager la conversation
         </h2>
         <p className="font-body font-light italic text-center text-base text-foreground/70 mb-12">
           Chaque décor commence par un mot. Parlez-nous de votre espace.
