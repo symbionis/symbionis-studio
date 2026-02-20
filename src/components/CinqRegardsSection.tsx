@@ -32,14 +32,14 @@ const styles = [
     subtitle: "La modernité du silence",
     description:
       "Peu de couleurs. Peu de lignes. Beaucoup de souffle. Ce regard contemporain révèle l'architecture par la retenue — chaque élément compte parce que rien n'est superflu.",
-    gradient: "linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 90%) 100%)",
+    image: minimalisteImg,
   },
   {
     title: "Botanique Romantique",
     subtitle: "Le jardin comme paradis retrouvé",
     description:
       "La nature luxuriante, le feuillage généreux, le jardin comme paradis retrouvé. Un regard qui invite la végétation à franchir le seuil — et à transformer l'intérieur en paysage vivant.",
-    gradient: "linear-gradient(135deg, hsl(100 12% 67%) 0%, hsl(140 20% 35%) 100%)",
+    image: botaniqueImg,
   },
 ];
 
