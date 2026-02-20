@@ -94,18 +94,13 @@ const PanoramicViewer = ({
         <p className="font-heading text-parchment/90 tracking-[0.15em] text-base md:text-lg" style={{ fontWeight: 300 }}>
           {panel.title}
         </p>
-        <div className="flex items-center gap-4">
-          <span className="font-body text-xs text-parchment/50 tracking-widest">
-            {index + 1} / {total}
-          </span>
-          <button
-            onClick={onClose}
-            className="text-parchment/70 hover:text-parchment transition-colors duration-300"
-            aria-label="Fermer"
-          >
-            <X size={22} strokeWidth={2.5} />
-          </button>
-        </div>
+        <button
+          onClick={onClose}
+          className="text-parchment/70 hover:text-parchment transition-colors duration-300"
+          aria-label="Fermer"
+        >
+          <X size={22} strokeWidth={2.5} />
+        </button>
       </div>
 
       {/* Main image area — horizontally scrollable, draggable on desktop, native touch scroll on mobile */}
