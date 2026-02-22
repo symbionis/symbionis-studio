@@ -1,71 +1,37 @@
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { translations } from "@/i18n/translations";
 import heritageImg from "@/assets/cinq-heritage.jpg";
 import impressionnismeImg from "@/assets/cinq-impressionnisme.jpg";
 import artdecoImg from "@/assets/cinq-artdeco.jpg";
 import minimalisteImg from "@/assets/cinq-minimaliste.jpg";
 import botaniqueImg from "@/assets/cinq-botanique.jpg";
 
-const styles = [
-  {
-    title: "Héritage",
-    subtitle: "Dans la tradition de Zuber et des grandes manufactures",
-    description:
-      "Les couleurs posées à plat, le trait fin, la patience du geste. Ici, chaque scène retrouve la grâce des panoramiques du XIXe siècle — ces décors qui transformaient les salons en voyages immobiles.",
-    image: heritageImg,
-  },
-  {
-    title: "Impressionnisme",
-    subtitle: "Lumière, atmosphère, émotion",
-    description:
-      "La lumière qui tremble sur le lac. Les couleurs qui se fondent comme un souvenir. Ce regard emprunte aux impressionnistes leur don le plus précieux : rendre visible ce que l'on ressent.",
-    image: impressionnismeImg,
-  },
-  {
-    title: "Art Déco",
-    subtitle: "L'élégance géométrique des années folles",
-    description:
-      "La ligne nette, le contraste affirmé, la géométrie qui structure le rêve. Un regard qui capture l'énergie et le glamour de l'entre-deux-guerres — l'affiche de voyage devenue décor monumental.",
-    image: artdecoImg,
-  },
-  {
-    title: "Contemporain Minimaliste",
-    subtitle: "La modernité du silence",
-    description:
-      "Peu de couleurs. Peu de lignes. Beaucoup de souffle. Ce regard contemporain révèle l'architecture par la retenue — chaque élément compte parce que rien n'est superflu.",
-    image: minimalisteImg,
-  },
-  {
-    title: "Botanique Romantique",
-    subtitle: "Le jardin comme paradis retrouvé",
-    description:
-      "La nature luxuriante, le feuillage généreux, le jardin comme paradis retrouvé. Un regard qui invite la végétation à franchir le seuil — et à transformer l'intérieur en paysage vivant.",
-    image: botaniqueImg,
-  },
-];
+const images = [heritageImg, impressionnismeImg, artdecoImg, minimalisteImg, botaniqueImg];
 
 const CinqRegardsSection = () => {
   const ref = useScrollFadeIn();
+  const { t } = useLanguage();
+  const c = translations.cinqRegards;
 
   return (
     <section id="cinq-regards" className="bg-parchment py-24 md:py-32 border-t border-gold/30 border-b border-gold/30">
       <div ref={ref} className="section-fade-in max-w-6xl mx-auto px-6 md:px-10">
         <h2 className="font-heading text-3xl md:text-5xl text-center tracking-[0.1em] text-foreground mb-4" style={{ fontWeight: 300 }}>
-          Les Cinq Regards
+          {t(c.title)}
         </h2>
         <p className="font-body font-light italic text-center text-base md:text-lg text-foreground/80 max-w-3xl mx-auto mb-16 leading-relaxed">
-          Cinq regards sur le monde. Cinq langages visuels. Une seule exigence :
-          que chaque décor soit une œuvre à part entière.
+          {t(c.intro)}
         </p>
 
-        {/* Grid: 3 + 2 centered */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {styles.slice(0, 3).map((s, i) => (
-            <StyleCard key={i} {...s} delay={i * 100} />
+          {c.styles.slice(0, 3).map((s, i) => (
+            <StyleCard key={i} title={t(s.title)} subtitle={t(s.subtitle)} description={t(s.description)} image={images[i]} delay={i * 100} />
           ))}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 max-w-4xl mx-auto">
-          {styles.slice(3).map((s, i) => (
-            <StyleCard key={i + 3} {...s} delay={(i + 3) * 100} />
+          {c.styles.slice(3).map((s, i) => (
+            <StyleCard key={i + 3} title={t(s.title)} subtitle={t(s.subtitle)} description={t(s.description)} image={images[i + 3]} delay={(i + 3) * 100} />
           ))}
         </div>
       </div>
