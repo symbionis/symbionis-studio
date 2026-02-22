@@ -1,17 +1,20 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { translations } from "@/i18n/translations";
 
 const navLinks = [
-  { label: "L'Atelier", href: "#atelier" },
-  { label: "Les Cinq Regards", href: "#cinq-regards" },
-  { label: "Vues de Genève", href: "#vues-de-geneve" },
-  { label: "Sur Mesure", href: "#sur-mesure" },
-  { label: "Contact", href: "#contact" },
+  { key: "atelier" as const, href: "#atelier" },
+  { key: "vuesDeGeneve" as const, href: "#vues-de-geneve" },
+  { key: "cinqRegards" as const, href: "#cinq-regards" },
+  { key: "surMesure" as const, href: "#sur-mesure" },
+  { key: "contact" as const, href: "#contact" },
 ];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang, toggleLang, t } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -19,7 +22,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -27,7 +29,6 @@ const Navbar = () => {
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    // Small delay so the menu closes before scrolling
     setTimeout(() => {
       const el = document.querySelector(href);
       if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -61,10 +62,23 @@ const Navbar = () => {
                     scrolled ? "text-foreground" : "text-parchment"
                   }`}
                 >
-                  {link.label}
+                  {t(translations.nav[link.key])}
                 </a>
               </li>
             ))}
+
+            {/* Language toggle */}
+            <li>
+              <button
+                onClick={toggleLang}
+                className={`font-body text-xs tracking-[0.15em] uppercase transition-colors duration-300 hover:text-gold border border-current/30 px-2 py-0.5 rounded ${
+                  scrolled ? "text-foreground" : "text-parchment"
+                }`}
+                aria-label="Toggle language"
+              >
+                {lang === "fr" ? "EN" : "FR"}
+              </button>
+            </li>
           </ul>
 
           {/* Mobile toggle */}
@@ -94,10 +108,18 @@ const Navbar = () => {
                 className="font-heading text-2xl tracking-[0.2em] text-foreground hover:text-gold transition-colors duration-300"
                 style={{ fontWeight: 300 }}
               >
-                {link.label}
+                {t(translations.nav[link.key])}
               </button>
             </li>
           ))}
+          <li>
+            <button
+              onClick={toggleLang}
+              className="font-body text-sm tracking-[0.15em] uppercase text-foreground hover:text-gold transition-colors duration-300 border border-foreground/30 px-4 py-1 rounded"
+            >
+              {lang === "fr" ? "English" : "Français"}
+            </button>
+          </li>
         </ul>
       </div>
     </>
