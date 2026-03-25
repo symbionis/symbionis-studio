@@ -2,17 +2,39 @@ import { useState } from "react";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const ContactSection = () => {
   const ref = useScrollFadeIn();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const c = translations.contact;
   const [form, setForm] = useState({ nom: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert(t(c.thanks));
-    setForm({ nom: "", email: "", message: "" });
+    setSending(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("send-contact-email", {
+        body: form,
+      });
+
+      if (error) throw error;
+
+      toast.success(t(c.thanks));
+      setForm({ nom: "", email: "", message: "" });
+    } catch (err) {
+      console.error("Send error:", err);
+      toast.error(
+        lang === "fr"
+          ? "Une erreur est survenue. Veuillez réessayer."
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -51,8 +73,10 @@ const ContactSection = () => {
             className="w-full px-4 py-3 bg-card border border-sandstone/60 rounded-md font-body font-light text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-lake-blue transition-colors duration-300 resize-none"
           />
           <div className="text-center mt-2">
-            <button type="submit" className="btn-elegant">
-              {t(c.send)}
+            <button type="submit" className="btn-elegant" disabled={sending}>
+              {sending
+                ? (lang === "fr" ? "Envoi en cours…" : "Sending…")
+                : t(c.send)}
             </button>
           </div>
         </form>
