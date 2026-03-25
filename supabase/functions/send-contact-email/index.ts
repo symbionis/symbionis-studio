@@ -60,6 +60,7 @@ Deno.serve(async (req) => {
           </div>
         `,
         TextBody: `Nouveau message de ${nom} (${email}):\n\n${message}`,
+        MessageStream: "outbound",
       }),
     });
 
@@ -118,6 +119,7 @@ Deno.serve(async (req) => {
           </div>
         `,
         TextBody: `Merci pour votre message, ${nom}.\n\nNous avons bien reçu votre message et nous vous en remercions. Notre équipe prendra connaissance de votre demande et vous répondra dans les meilleurs délais.\n\nÀ très bientôt,\nL'équipe Symbionis Studio\n\nSymbionis Studio · Vésenaz, Genève`,
+        MessageStream: "outbound",
       }),
     });
 
