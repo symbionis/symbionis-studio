@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, forwardRef } from "react";
 import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
-import { supabase } from "@/integrations/supabase/client";
 
 type FieldKey = "nom" | "email" | "message";
 
@@ -55,10 +54,15 @@ const ContactSection = forwardRef<HTMLElement>((_, forwardedRef) => {
     setError("");
 
     try {
-      const { error: fnError } = await supabase.functions.invoke("send-contact-email", {
-        body: form,
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
       });
-      if (fnError) throw fnError;
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Request failed");
+      }
 
       setSent(true);
       setForm({ nom: "", email: "", message: "" });
